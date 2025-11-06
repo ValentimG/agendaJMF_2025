@@ -7,7 +7,7 @@
           <div class="col-sm-6">
             <h1>Editar Perfil</h1>
           </div>
-          
+
         </div>
       </div><!-- /.container-fluid -->
     </section>
@@ -47,7 +47,7 @@
                         <input type="file" class="custom-file-input" name="foto" id="foto">
                         <label class="custom-file-label" for="exampleInputFile">Arquivo de imagem</label>
                       </div>
-                      
+
                     </div>
                   </div>
                 </div>
@@ -83,15 +83,16 @@
 
                   // Verifica se a extensão do arquivo está nos formatos permitidos
                   if (in_array($extensao, $formatP)) {
-                    $pasta = "../img/"; // Define o diretório de upload
+                    $pasta = "../img/user/"; // Define o diretório de upload
                     $temporario = $_FILES['foto']['tmp_name']; // Caminho temporário do arquivo
                     $novoNome = uniqid() . ".{$extensao}"; // Gera um nome único para o arquivo
 
                     // Excluir a imagem antiga se ela existir
                     if (file_exists($pasta . $foto_user)) {
                       unlink($pasta . $foto_user); // Remove o arquivo antigo
+
                   }
-                
+
                   // Move o novo arquivo para o diretório de upload
                   if (move_uploaded_file($temporario, $pasta . $novoNome)) {
                       // Sucesso no upload da nova imagem
@@ -104,14 +105,14 @@
           } else {
               $novoNome = $foto_user; // Mantém a foto antiga se não houver upload de nova foto
           }
-        
+
           // Verificar se a senha foi alterada
           if (!empty($senha_nova)) {
               $senha = password_hash($senha_nova, PASSWORD_DEFAULT); // Hash seguro para a nova senha
           } else {
               $senha = $senha_antiga; // Mantém a senha antiga
           }
-        
+
           // Atualizar o banco de dados
           $update = "UPDATE tb_user SET foto_user=:foto, nome_user=:nome, email_user=:email, senha_user=:senha WHERE id_user=:id";
           try {
@@ -123,7 +124,7 @@
               $result->bindParam(':email', $email, PDO::PARAM_STR); // Vincula o email do usuário
               $result->bindParam(':senha', $senha, PDO::PARAM_STR); // Vincula a senha codificada do usuário
               $result->execute(); // Executa a consulta
-          
+
               $contar = $result->rowCount(); // Conta o número de linhas afetadas
               if ($contar > 0) { // Verifica se alguma linha foi afetada
                   echo '<div class="container">
@@ -133,7 +134,7 @@
                             Perfil atualizado com sucesso.
                           </div>
                         </div>';
-              
+
                   // Verificar se tanto o email quanto a senha foram alterados
                   if ($email !== $email_antigo || $senha !== $senha_antiga) {
                       header("Location: ?sair"); // Redireciona para sair se email ou senha foram alterados
@@ -155,11 +156,11 @@
               echo "<strong>ERRO DE PDO= </strong>" . $e->getMessage();
           }
         }
-          
+
               ?>
             </div>
 </div>
-            
+
             <div class="col-md-6">
             <div class="card">
               <div class="card-header">
@@ -179,7 +180,7 @@
               ?>
                 <h1><?php echo $nome_user; ?></h1>
                 <strong><?php echo $email_user; ?></strong>
-                
+
               </div>
               <!-- /.card-body -->
             </div>
@@ -195,4 +196,3 @@
     <!-- /.content -->
   </div>
   <!-- /.content-wrapper -->
-  

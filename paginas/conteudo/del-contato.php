@@ -11,7 +11,7 @@ if(isset($_GET['idDel'])){
         $result->execute();
 
         $contar = $result->rowCount();
-        if ($foto != 'avatar-padrao.png') { // fogo, terra, agua e vento
+        if ($foto != 'avatar-padrao.png') {
             $filePath = "../../img/cont/" . $foto;
 
             if (file_exists($filePath)) {
@@ -24,17 +24,18 @@ if(isset($_GET['idDel'])){
             $result->bindValue(':id', $id, PDO::PARAM_INT);
             $result->execute();
 
-            if ($result->rowCount() > 0) {
+            $contar = $result->rowCount();
+            if ($contar > 0) {
                 header("Location: ../home.php");
             } else {
-                header("location: ../home.php");
+                header("Location: ../home.php");
             }
-            
+
         } catch (PDOException $e) {
             echo "<strong>ERRO DE DELETE: </strong>" . $e->getMessage();
-        } 
+        }
     } catch (PDOException $e) {
         echo "<strong>ERRO DE DELETE: </strong>" . $e->getMessage();
-       
+
     }
 } else {header("Location: ../home.php");}
